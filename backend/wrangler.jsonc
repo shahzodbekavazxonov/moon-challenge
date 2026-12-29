@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "moon-challenge-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "../web"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "moon-challenge-db",
+      "database_id": "9cf25a04-e6fc-4556-b37c-2c9aadb4127f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SYNC_ROOM",
+        "class_name": "UserSyncRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserSyncRoom"]
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "EMBLEM_STYLE_VERSION": "bronze_v1",
+    "COMMUNITY_CHAT_ID": "-1005918710036",
+    "APP_DOWNLOAD_URL": "https://moon-challenge-api.uzbking2118.workers.dev/MoonChallenge-release.apk"
+  }
+}

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="sapphire">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moon Challenge — Android &amp; Telegram Habit, Goal &amp; Focus Ecosystem</title>
+  <meta name="description" content="Moon Challenge — 3D HD Lunar challenges, app-blocking Focus reactor, 4 adaptive themes, 3 languages (UZ/RU/EN), and real-time @moon_challengebot sync." />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <style>
+    :root {
+      --bg-top: #071124;
+      --bg-mid: #050a15;
+      --bg-bot: #03060d;
+      --surface: rgba(13, 22, 38, 0.82);
+      --surface-solid: #0d1626;
+      --surface-elevated: #142138;
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --accent-2: #1d7afc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --text: #f4f8ff;
+      --muted: #94a9c9;
+      --on-accent: #ffffff;
+      --glow-1: rgba(29, 122, 252, 0.26);
+      --glow-2: rgba(56, 189, 248, 0.16);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    html[data-theme="emerald"] {
+      --bg-top: #0d1513;
+      --bg-mid: #0a0e0d;
+      --bg-bot: #060908;
+      --surface: rgba(19, 26, 24, 0.84);
+      --surface-solid: #131a18;
+      --surface-elevated: #1b2522;
+      --border: rgba(52, 211, 153, 0.28);
+      --accent: #34d399;
+      --accent-2: #10b981;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --text: #f1f5f3;
+      --muted: #94a6a0;
+      --on-accent: #05110d;
+      --glow-1: rgba(16, 185, 129, 0.22);
+      --glow-2: rgba(52, 211, 153, 0.14);
+    }
+
+    html[data-theme="aurora"] {
+      --bg-top: #170b28;
+      --bg-mid: #0c0614;
+      --bg-bot: #07030d;
+      --surface: rgba(23, 14, 39, 0.84);
+      --surface-solid: #170e27;
+      --surface-elevated: #23153a;
+      --border: rgba(192, 132, 252, 0.30);
+      --accent: #c084fc;
+      --accent-2: #ec4899;
+      --accent-soft: rgba(192, 132, 252, 0.15);
+      --text: #faf5ff;
+      --muted: #b79fd1;
+      --on-accent: #ffffff;
+      --glow-1: rgba(168, 85, 247, 0.26);
+      --glow-2: rgba(236, 72, 153, 0.18);
+    }
+
+    html[data-theme="arctic"] {
+      --bg-top: #f5f8fd;
+      --bg-mid: #eef3f9;
+      --bg-bot: #e2eaf4;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-elevated: #f2f6fc;
+      --border: rgba(37, 99, 235, 0.20);
+      --accent: #2563eb;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --text: #0f172a;
+      --muted: #475569;
+      --on-accent: #ffffff;
+      --glow-1: rgba(37, 99, 235, 0.12);
+      --glow-2: rgba(14, 165, 233, 0.10);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 82% 8%, var(--glow-1), transparent 44%),
+        radial-gradient(circle at 14% 72%, var(--glow-2), transparent 42%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 72px; }
+
+    /* Sticky Glass Navbar */
+    .navbar {
+      position: sticky; top: 14px; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 12px 18px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.12rem; text-decoration: none; color: var(--text); }
+    .brand img { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); }
+
+    .nav-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill-group {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+      border-radius: 99px; background: var(--surface-elevated); border: 1px solid var(--border);
+    }
+    .pill-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 99px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .pill-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: var(--on-accent);
+    }
+
+    .theme-dots { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 99px; background: var(--surface-elevated); border: 1px solid var(--border); }
+    .theme-dot {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .theme-dot:hover { transform: scale(1.12); }
+    .theme-dot.active { border-color: var(--text); transform: scale(1.14); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px;
+      align-items: center; margin-top: 42px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 700; color: var(--accent);
+      padding: 6px 14px; border-radius: 99px;
+      background: var(--accent-soft); border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 18px;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead { font-size: 1.07rem; color: var(--muted); margin-bottom: 28px; max-width: 570px; }
+
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 14px 24px; border-radius: 99px; font-weight: 700; font-size: 0.96rem;
+      text-decoration: none; transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: var(--on-accent);
+      box-shadow: 0 12px 30px var(--glow-1);
+    }
+    .btn-glass {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    }
+
+    .meta-row {
+      margin-top: 18px; font-size: 0.85rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 16px;
+    }
+
+    .orb-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 30px; padding: 30px 24px; text-align: center;
+      box-shadow: var(--shadow); backdrop-filter: blur(16px);
+    }
+    .orb-logo {
+      width: 168px; height: 168px; border-radius: 38px;
+      box-shadow: 0 0 48px var(--glow-1);
+      animation: float 4.5s ease-in-out infinite;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    .orb-title { margin-top: 18px; font-size: 1.2rem; font-weight: 800; }
+    .orb-sub { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); }
+
+    /* Section Headings */
+    .section-head { margin-top: 64px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .section-head p { color: var(--muted); max-width: 620px; font-size: 0.98rem; }
+
+    /* Interactive Screenshot Showcase */
+    .gallery-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 28px; padding: 22px; box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .gallery-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .gallery-tab {
+      border: 1px solid var(--border); background: var(--surface-elevated); color: var(--muted);
+      padding: 9px 16px; border-radius: 14px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .gallery-tab.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: var(--on-accent); border-color: transparent;
+    }
+    .gallery-frame {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); cursor: zoom-in;
+      background: var(--bg-bot);
+    }
+    .gallery-frame img { width: 100%; display: block; object-fit: cover; transition: transform 0.35s ease; }
+    .gallery-frame:hover img { transform: scale(1.015); }
+    .zoom-hint {
+      position: absolute; right: 14px; bottom: 14px;
+      background: rgba(5, 10, 21, 0.78); color: #fff;
+      padding: 6px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .gallery-caption {
+      margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+    }
+    .cap-box {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .cap-box strong { display: block; color: var(--accent); font-size: 0.9rem; margin-bottom: 4px; }
+    .cap-box span { font-size: 0.86rem; color: var(--muted); }
+
+    /* 8-Module Feature Grid */
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px; backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .feat-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; background: var(--accent-soft); border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .feat-card h3 { font-size: 1.06rem; margin-bottom: 8px; }
+    .feat-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Safe Install Guide */
+    .install-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-top: 20px;
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: var(--on-accent); margin-bottom: 10px;
+    }
+    .step-card h4 { margin-bottom: 6px; font-size: 1rem; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(3, 6, 13, 0.90); backdrop-filter: blur(10px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 18px; border: 1px solid var(--border); }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 22px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(15, 23, 42, 0.85); color: #fff; width: 42px; height: 42px;
+      border-radius: 50%; font-size: 1.25rem; cursor: pointer;
+    }
+
+    footer {
+      margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .lead { margin-left: auto; margin-right: auto; }
+      .cta-group, .meta-row { justify-content: center; }
+      .navbar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="navbar">
+      <a class="brand" href="#top">
+        <img src="/icon.png" alt="Moon Challenge" />
+        <span>Moon Challenge</span>
+      </a>
+
+      <div class="nav-controls">
+        <div class="pill-group" role="group" aria-label="Language">
+          <button class="pill-btn active" data-lang="uz">O‘zbekcha</button>
+          <button class="pill-btn" data-lang="ru">Русский</button>
+          <button class="pill-btn" data-lang="en">English</button>
+        </div>
+
+        <div class="theme-dots" title="Theme Preview">
+          <button class="theme-dot active" data-set-theme="sapphire" style="background:linear-gradient(135deg,#38bdf8,#1d7afc);" aria-label="Cosmic Sapphire"></button>
+          <button class="theme-dot" data-set-theme="emerald" style="background:linear-gradient(135deg,#34d399,#10b981);" aria-label="Emerald Titanium"></button>
+          <button class="theme-dot" data-set-theme="aurora" style="background:linear-gradient(135deg,#c084fc,#ec4899);" aria-label="Velvet Aurora"></button>
+          <button class="theme-dot" data-set-theme="arctic" style="background:linear-gradient(135deg,#eef3f9,#2563eb);" aria-label="Arctic Pearl"></button>
+        </div>
+      </div>
+    </nav>
+
+    <section id="top" class="hero">
+      <div>
+        <span class="badge" data-i18n="hero_badge">v1.1.0 • Rasmiy Release • 2.9 MB</span>
+        <h1 data-i18n-html="hero_title">Kunlik intizom va maqsadlaringizni <span class="grad">Oy orbitasida</span> boshqaring</h1>
+        <p class="lead" data-i18n="hero_lead">
+          30 kunlik 3D HD Oy chellenjlari, chalg‘ituvchi ilovalarni bloklovchi Fokus reaktori, 4 xil zamonaviy mavzu, 3 til va @moon_challengebot bilan jonli bulutli sinxronlashuv.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="/MoonChallenge-release.apk" download data-i18n="cta_apk">
+            📥 APK yuklab olish (2.9 MB)
+          </a>
+          <a class="btn btn-glass" href="https://t.me/moon_challengebot" target="_blank" rel="noopener" data-i18n="cta_bot">
+            🤖 Telegram Bot
+          </a>
+          <a class="btn btn-glass" href="https://t.me/+uRO6QmM_k3hhYTZi" target="_blank" rel="noopener" data-i18n="cta_chat">
+            💬 Umumiy Chat
+          </a>
+        </div>
+        <div class="meta-row">
+          <span data-i18n="meta_1">✓ Raqamli imzolangan (Release Signed)</span>
+          <span data-i18n="meta_2">✓ Android 8.0+ • 60/120 FPS</span>
+          <span data-i18n="meta_3">✓ 100% Bepul • Reklamasiz</span>
+        </div>
+      </div>
+
+      <div class="orb-card">
+        <img class="orb-logo" src="/icon.png" alt="Moon Challenge 3D Orbital Icon" />
+        <div class="orb-title">Moon Challenge</div>
+        <p class="orb-sub" data-i18n="orb_sub">
+          Kotlin + Jetpack Compose va Cloudflare Workers D1 bulutli ekotizimi — telefon almashganda ham ma’lumotlaringiz Telegram orqali tiklanadi.
+        </p>
+        <div class="stat-strip">
+          <div>
+            <div class="stat-val">4</div>
+            <div class="stat-lbl" data-i18n="stat_themes">Mavzu</div>
+          </div>
+          <div>
+            <div class="stat-val">3</div>
+            <div class="stat-lbl" data-i18n="stat_langs">Til</div>
+          </div>
+          <div>
+            <div class="stat-val">2.9 MB</div>
+            <div class="stat-lbl" data-i18n="stat_size">R8 Release</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="gallery_title">Ilova interfeysi va jonli skrinshotlar</h2>
+        <p data-i18n="gallery_sub">Har bir mavzu foydalanuvchi didiga moslab 60 FPS GPU animatsiyalari bilan ishlangan. Kattalashtirish uchun rasm ustiga bosing.</p>
+      </div>
+    </div>
+
+    <section class="gallery-card">
+      <div class="gallery-tabs">
+        <button class="gallery-tab active" data-shot="sapphire" data-i18n="shot_sapphire">Cosmic Sapphire (Tungi Sapfir)</button>
+        <button class="gallery-tab" data-shot="aurora" data-i18n="shot_aurora">Velvet Aurora (OLED Binafsha)</button>
+        <button class="gallery-tab" data-shot="arctic" data-i18n="shot_arctic">Arctic Pearl (Kunduzgi Yorug‘)</button>
+      </div>
+
+      <div class="gallery-frame" id="galleryFrame">
+        <img id="galleryImg" src="/screenshots/sapphire.jpg" alt="Moon Challenge UI Showcase" />
+        <span class="zoom-hint" data-i18n="zoom_hint">🔍 Kattalashtirish</span>
+      </div>
+
+      <div class="gallery-caption">
+        <div class="cap-box">
+          <strong data-i18n="cap_today_t">Bugun — Chronos Mission Deck</strong>
+          <span data-i18n="cap_today_d">Aylanuvchi 60 FPS radar, 7 kunlik halqa kapsulalari, vaqt chizig‘i va oylik taqvim.</span>
+        </div>
+        <div class="cap-box">
+          <strong data-i18n="cap_chal_t">Chellenj — 3D Oy Observatoriyasi</strong>
+          <span data-i18n="cap_chal_d">Kraterli HD Oy, 3D Saturn halqalari, 6×5 kunlik matritsa va Story ulashish kartasi.</span>
+        </div>
+        <div class="cap-box">
+          <strong data-i18n="cap_focus_t">Fokus — Zero-Gravity Reaktor</strong>
+          <span data-i18n="cap_focus_d">360° plazma taymer va Instagram, YouTube, TikTok kabi ilovalarni bloklash qalqoni.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="feat_title">Ilovaning barcha 8 ta asosiy imkoniyati</h2>
+        <p data-i18n="feat_sub">Oddiy odat kuzatuvchisidan tortib, ilovalarni bloklash va Telegram jamoaviy sinxronigacha barcha vositalar bitta ekotizimda.</p>
+      </div>
+    </div>
+
+    <section class="feat-grid">
+      <article class="feat-card">
+        <div class="feat-icon">📅</div>
+        <h3 data-i18n="f1_t">Bugun (Chronos Mission Deck)</h3>
+        <p data-i18n="f1_d">Kunlik vazifalar, 60 FPS aylanuvchi atomik radar, lazer vaqt chizig‘i, tezkor qidiruv, interaktiv oylik taqvim va bulutli saqlash.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-icon">🌕</div>
+        <h3 data-i18n="f2_t">3D HD Oy Chellenjlari</h3>
+        <p data-i18n="f2_d">7, 14, 21, 30, 60 va 90 kunlik chellenjlar. Har bir bajarilgan kun Oy fazasini to‘ldiradi va 1080×1920 Story kartasini yaratadi.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3 data-i18n="f3_t">Fokus va Ilova Bloklash</h3>
+        <p data-i18n="f3_d">Fokus, Sekundomer va Tanaffus rejimlari. Taymer yoqilganda Instagram, YouTube, TikTok yoki tanlangan o‘yinlarga kirishni bloklaydi.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3 data-i18n="f4_t">Katta Maqsadlar (Maqsad)</h3>
+        <p data-i18n="f4_d">1000 bet kitob, 100 km yugurish kabi raqamli maqsadlar uchun kunlik me’yorni avtomatik hisoblaydi va 1 bosishda progress qo‘shadi.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-icon">🎨</div>
+        <h3 data-i18n="f5_t">4 ta Mavzu va 3 ta Til</h3>
+        <p data-i18n="f5_d">Emerald Titanium, Cosmic Sapphire, Velvet Aurora va kunduzgi Arctic Pearl Light. Sof O‘zbekcha, Русский va English tillari.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-icon">⏰</div>
+        <h3 data-i18n="f6_t">Aqlli Budilnik va Salomatlik</h3>
+        <p data-i18n="f6_d">Matematik misolli uyg‘otuvchi budilnik, 4-7-8 va Kvadrat nafas mashqlari hamda Toshkent vaqti bilan 5 mahal Namoz jadvali.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <h3 data-i18n="f7_t">Telegram Bot va Qayta Tiklash</h3>
+        <p data-i18n="f7_d">@moon_challengebot bilan WebSocket orqali jonli sinxron, umumiy jamoa chati va telefon almashganda ma’lumotlarni tiklash.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3 data-i18n="f8_t">Zamonaviy Arxitektura</h3>
+        <p data-i18n="f8_d">Native Kotlin + Jetpack Compose, Cloudflare Workers + Hono + D1 SQLite + Durable Objects. R8 bilan siqilgan 2.9 MB Release APK.</p>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="inst_title">Xavfsiz o‘rnatish bo‘yicha 3 qadam</h2>
+        <p data-i18n="inst_sub">Ilova rasmiy 2048-bit Release kaliti bilan imzolangan va reklamasiz ishlaydi.</p>
+      </div>
+    </div>
+
+    <section class="install-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4 data-i18n="s1_t">APK faylni yuklab oling</h4>
+        <p data-i18n="s1_d">Yuqoridagi «APK yuklab olish (2.9 MB)» tugmasini bosing va fayl yuklanishini kuting.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4 data-i18n="s2_t">O‘rnatishga ruxsat bering</h4>
+        <p data-i18n="s2_d">Faylni oching. Agar Android brauzerdan o‘rnatishga ruxsat so‘rasa, «Ruxsat berish» tugmasini yoqing.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4 data-i18n="s3_t">Telegram bilan sinxronlang</h4>
+        <p data-i18n="s3_d">Ilovadagi Profil → Moon Club tugmasi orqali @moon_challengebot ga ulaning va ma’lumotlaringizni saqlang.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Moon Challenge • Shahzod Avazxonov</span>
+      <div class="footer-links">
+        <a href="https://t.me/moon_challengebot" target="_blank" rel="noopener">Telegram Bot</a>
+        <a href="https://t.me/+uRO6QmM_k3hhYTZi" target="_blank" rel="noopener" data-i18n="cta_chat">Umumiy Chat</a>
+        <a href="https://github.com/shahzodbekavazxonov/moon-challenge" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" src="/screenshots/sapphire.jpg" alt="Zoomed Showcase" />
+  </div>
+
+  <script>
+    const I18N = {
+      uz: {
+        hero_badge: "v1.1.0 • Rasmiy Release • 2.9 MB",
+        hero_title: 'Kunlik intizom va maqsadlaringizni <span class="grad">Oy orbitasida</span> boshqaring',
+        hero_lead: "30 kunlik 3D HD Oy chellenjlari, chalg‘ituvchi ilovalarni bloklovchi Fokus reaktori, 4 xil zamonaviy mavzu, 3 til va @moon_challengebot bilan jonli bulutli sinxronlashuv.",
+        cta_apk: "📥 APK yuklab olish (2.9 MB)",
+        cta_bot: "🤖 Telegram Bot",
+        cta_chat: "💬 Umumiy Chat",
+        meta_1: "✓ Raqamli imzolangan (Release Signed)",
+        meta_2: "✓ Android 8.0+ • 60/120 FPS",
+        meta_3: "✓ 100% Bepul • Reklamasiz",
+        orb_sub: "Kotlin + Jetpack Compose va Cloudflare Workers D1 bulutli ekotizimi — telefon almashganda ham ma’lumotlaringiz Telegram orqali tiklanadi.",
+        stat_themes: "Mavzu",
+        stat_langs: "Til",
+        stat_size: "R8 Release",
+        gallery_title: "Ilova interfeysi va jonli skrinshotlar",
+        gallery_sub: "Har bir mavzu foydalanuvchi didiga moslab 60 FPS GPU animatsiyalari bilan ishlangan. Kattalashtirish uchun rasm ustiga bosing.",
+        shot_sapphire: "Cosmic Sapphire (Tungi Sapfir)",
+        shot_aurora: "Velvet Aurora (OLED Binafsha)",
+        shot_arctic: "Arctic Pearl (Kunduzgi Yorug‘)",
+        zoom_hint: "🔍 Kattalashtirish",
+        cap_today_t: "Bugun — Chronos Mission Deck",
+        cap_today_d: "Aylanuvchi 60 FPS radar, 7 kunlik halqa kapsulalari, vaqt chizig‘i va oylik taqvim.",
+        cap_chal_t: "Chellenj — 3D Oy Observatoriyasi",
+        cap_chal_d: "Kraterli HD Oy, 3D Saturn halqalari, 6×5 kunlik matritsa va Story ulashish kartasi.",
+        cap_focus_t: "Fokus — Zero-Gravity Reaktor",
+        cap_focus_d: "360° plazma taymer va Instagram, YouTube, TikTok kabi ilovalarni bloklash qalqoni.",
+        feat_title: "Ilovaning barcha 8 ta asosiy imkoniyati",
+        feat_sub: "Oddiy odat kuzatuvchisidan tortib, ilovalarni bloklash va Telegram jamoaviy sinxronigacha barcha vositalar bitta ekotizimda.",
+        f1_t: "Bugun (Chronos Mission Deck)",
+        f1_d: "Kunlik vazifalar, 60 FPS aylanuvchi atomik radar, lazer vaqt chizig‘i, tezkor qidiruv, interaktiv oylik taqvim va bulutli saqlash.",
+        f2_t: "3D HD Oy Chellenjlari",
+        f2_d: "7, 14, 21, 30, 60 va 90 kunlik chellenjlar. Har bir bajarilgan kun Oy fazasini to‘ldiradi va 1080×1920 Story kartasini yaratadi.",
+        f3_t: "Fokus va Ilova Bloklash",
+        f3_d: "Fokus, Sekundomer va Tanaffus rejimlari. Taymer yoqilganda Instagram, YouTube, TikTok yoki tanlangan o‘yinlarga kirishni bloklaydi.",
+        f4_t: "Katta Maqsadlar (Maqsad)",
+        f4_d: "1000 bet kitob, 100 km yugurish kabi raqamli maqsadlar uchun kunlik me’yorni avtomatik hisoblaydi va 1 bosishda progress qo‘shadi.",
+        f5_t: "4 ta Mavzu va 3 ta Til",
+        f5_d: "Emerald Titanium, Cosmic Sapphire, Velvet Aurora va kunduzgi Arctic Pearl Light. Sof O‘zbekcha, Русский va English tillari.",
+        f6_t: "Aqlli Budilnik va Salomatlik",
+        f6_d: "Matematik misolli uyg‘otuvchi budilnik, 4-7-8 va Kvadrat nafas mashqlari hamda Toshkent vaqti bilan 5 mahal Namoz jadvali.",
+        f7_t: "Telegram Bot va Qayta Tiklash",
+        f7_d: "@moon_challengebot bilan WebSocket orqali jonli sinxron, umumiy jamoa chati va telefon almashganda ma’lumotlarni tiklash.",
+        f8_t: "Zamonaviy Arxitektura",
+        f8_d: "Native Kotlin + Jetpack Compose, Cloudflare Workers + Hono + D1 SQLite + Durable Objects. R8 bilan siqilgan 2.9 MB Release APK.",
+        inst_title: "Xavfsiz o‘rnatish bo‘yicha 3 qadam",
+        inst_sub: "Ilova rasmiy 2048-bit Release kaliti bilan imzolangan va reklamasiz ishlaydi.",
+        s1_t: "APK faylni yuklab oling",
+        s1_d: "Yuqoridagi «APK yuklab olish (2.9 MB)» tugmasini bosing va fayl yuklanishini kuting.",
+        s2_t: "O‘rnatishga ruxsat bering",
+        s2_d: "Faylni oching. Agar Android brauzerdan o‘rnatishga ruxsat so‘rasa, «Ruxsat berish» tugmasini yoqing.",
+        s3_t: "Telegram bilan sinxronlang",
+        s3_d: "Ilovadagi Profil → Moon Club tugmasi orqali @moon_challengebot ga ulaning va ma’lumotlaringizni saqlang."
+      },
+      ru: {
+        hero_badge: "v1.1.0 • Официальный релиз • 2.9 МБ",
+        hero_title: 'Управляйте привычками и целями на <span class="grad">орбите Луны</span>',
+        hero_lead: "30-дневные челленджи с 3D HD Луной, Фокус-реактор с блокировкой отвлекающих приложений, 4 темы, 3 языка и мгновенная синхронизация с @moon_challengebot.",
+        cta_apk: "📥 Скачать APK (2.9 МБ)",
+        cta_bot: "🤖 Telegram Бот",
+        cta_chat: "💬 Общий чат",
+        meta_1: "✓ Подписано Release-ключом",
+        meta_2: "✓ Android 8.0+ • 60/120 FPS",
+        meta_3: "✓ 100% Бесплатно • Без рекламы",
+        orb_sub: "Нативный Kotlin + Jetpack Compose и облако Cloudflare Workers D1 — при смене телефона все данные восстанавливаются через Telegram.",
+        stat_themes: "Темы",
+        stat_langs: "Языка",
+        stat_size: "R8 Релиз",
+        gallery_title: "Интерфейс приложения и скриншоты",
+        gallery_sub: "Каждая тема работает на плавных 60 FPS GPU-анимациях. Нажмите на экран, чтобы увеличить изображение.",
+        shot_sapphire: "Cosmic Sapphire (Сапфировая)",
+        shot_aurora: "Velvet Aurora (OLED Неон)",
+        shot_arctic: "Arctic Pearl (Светлая)",
+        zoom_hint: "🔍 Увеличить",
+        cap_today_t: "Сегодня — Chronos Mission Deck",
+        cap_today_d: "Вращающийся 60 FPS радар, кольца прогресса за 7 дней, таймлайн задач и календарь.",
+        cap_chal_t: "Челлендж — 3D Лунная обсерватория",
+        cap_chal_d: "HD Луна с кратерами, 3D кольца, матрица 6×5 дней и генератор Story-карточек.",
+        cap_focus_t: "Фокус — Реактор концентрации",
+        cap_focus_d: "Плазменный таймер 360° и блокировка Instagram, YouTube, TikTok во время работы.",
+        feat_title: "Все 8 ключевых возможностей приложения",
+        feat_sub: "От ежедневного трекера задач до блокировки приложений и живой командной синхронизации через Telegram.",
+        f1_t: "Сегодня (Chronos Mission Deck)",
+        f1_d: "Ежедневные миссии, вращающийся радар 60 FPS, лазерный таймлайн, быстрый поиск, интерактивный календарь и облачное сохранение.",
+        f2_t: "3D HD Лунные челленджи",
+        f2_d: "Челленджи на 7, 14, 21, 30, 60 и 90 дней. Каждый день заполняет фазу Луны и создаёт карточку 1080×1920 для историй.",
+        f3_t: "Фокус и блокировка приложений",
+        f3_d: "Режимы Фокус, Секундомер и Перерыв. Автоматически блокирует Instagram, YouTube, TikTok и выбранные игры во время сессии.",
+        f4_t: "Большие цели (Цели)",
+        f4_d: "Числовые цели вроде «1000 страниц» или «100 км бега» с авторасчётом дневной нормы и быстрым пополнением в 1 нажатие.",
+        f5_t: "4 темы и 3 языка",
+        f5_d: "Emerald Titanium, Cosmic Sapphire, Velvet Aurora и светлая Arctic Pearl. Чистые переводы на O‘zbekcha, Русский и English.",
+        f6_t: "Умный будильник и здоровье",
+        f6_d: "Анти-сон будильник с математической задачей, дыхательные практики 4-7-8 / Квадрат и расписание 5 намазов.",
+        f7_t: "Telegram Бот и восстановление",
+        f7_d: "Живая WebSocket-синхронизация с @moon_challengebot, общий чат сообщества и восстановление данных при переустановке.",
+        f8_t: "Современная архитектура",
+        f8_d: "Kotlin + Jetpack Compose, Cloudflare Workers + Hono + D1 SQLite + Durable Objects. Сжатый R8 Release APK всего 2.9 МБ.",
+        inst_title: "3 шага безопасной установки",
+        inst_sub: "Приложение подписано официальным 2048-битным Release-ключом и не содержит рекламы.",
+        s1_t: "Скачайте APK-файл",
+        s1_d: "Нажмите кнопку «Скачать APK (2.9 МБ)» выше и дождитесь завершения загрузки.",
+        s2_t: "Разрешите установку",
+        s2_d: "Откройте файл. Если Android запросит разрешение на установку из браузера — включите его.",
+        s3_t: "Привяжите Telegram",
+        s3_d: "Откройте Профиль → Moon Club и подключите @moon_challengebot для облачного бэкапа."
+      },
+      en: {
+        hero_badge: "v1.1.0 • Official Release • 2.9 MB",
+        hero_title: 'Master your daily habits &amp; goals in <span class="grad">Lunar Orbit</span>',
+        hero_lead: "30-day 3D HD Moon challenges, distraction-blocking Focus reactor, 4 adaptive themes, 3 languages, and real-time @moon_challengebot cloud sync.",
+        cta_apk: "📥 Download APK (2.9 MB)",
+        cta_bot: "🤖 Telegram Bot",
+        cta_chat: "💬 Community Chat",
+        meta_1: "✓ Release Keystore Signed",
+        meta_2: "✓ Android 8.0+ • 60/120 FPS",
+        meta_3: "✓ 100% Free • Ad-Free",
+        orb_sub: "Native Kotlin + Jetpack Compose powered by Cloudflare Workers & D1 — switch phones anytime and restore all progress via Telegram.",
+        stat_themes: "Themes",
+        stat_langs: "Languages",
+        stat_size: "R8 Release",
+        gallery_title: "App Interface &amp; Live Showcases",
+        gallery_sub: "Every theme runs on silky 60 FPS GPU-accelerated animations. Click the showcase below to zoom in.",
+        shot_sapphire: "Cosmic Sapphire (Deep Navy)",
+        shot_aurora: "Velvet Aurora (OLED Violet)",
+        shot_arctic: "Arctic Pearl (Daylight)",
+        zoom_hint: "🔍 Click to zoom",
+        cap_today_t: "Today — Chronos Mission Deck",
+        cap_today_d: "Spinning 60 FPS orbital radar, 7-day progress rings, laser timeline, and full month calendar.",
+        cap_chal_t: "Challenge — 3D Lunar Observatory",
+        cap_chal_d: "Cratered HD Moon, 3D Saturn rings, 6×5 completion matrix, and Story share cards.",
+        cap_focus_t: "Focus — Zero-Gravity Reactor",
+        cap_focus_d: "360° plasma timer paired with real overlay blocking for Instagram, YouTube, and TikTok.",
+        feat_title: "All 8 Core Capabilities",
+        feat_sub: "Everything from daily mission tracking to app blocking and real-time Telegram sync in one unified ecosystem.",
+        f1_t: "Today (Chronos Mission Deck)",
+        f1_d: "Daily tasks, 60 FPS rotating atomic radar, laser timeline, instant search, interactive month calendar, and cloud sync.",
+        f2_t: "3D HD Moon Challenges",
+        f2_d: "7, 14, 21, 30, 60, and 90-day streaks. Each check-in fills the lunar phase and generates a 1080×1920 Story card.",
+        f3_t: "Focus &amp; App Blocker",
+        f3_d: "Focus, Stopwatch, and Break modes. Blocks Instagram, YouTube, TikTok, or any selected game during active sessions.",
+        f4_t: "Milestone Goals",
+        f4_d: "Track numeric goals like 1,000 pages or 100 km running with automatic daily pace calculation and 1-tap progress boost.",
+        f5_t: "4 Themes &amp; 3 Languages",
+        f5_d: "Switch live between Emerald Titanium, Cosmic Sapphire, Velvet Aurora, and Arctic Pearl Light in Uzbek, Russian, or English.",
+        f6_t: "Smart Alarm &amp; Wellness",
+        f6_d: "Math anti-snooze wake-up alarm, 4-7-8 &amp; Box breathing coach, and live 5-prayer daily horizon schedule.",
+        f7_t: "Telegram Bot &amp; Cloud Restore",
+        f7_d: "Real-time Durable Objects WebSocket sync with @moon_challengebot, community chat, and seamless reinstall recovery.",
+        f8_t: "Modern Edge Architecture",
+        f8_d: "Native Kotlin + Jetpack Compose, Cloudflare Workers + Hono + D1 SQLite. R8-shrunk 2.9 MB Release APK.",
+        inst_title: "3-Step Safe Installation",
+        inst_sub: "Digitally signed with an official 2048-bit Release Keystore and 100% ad-free.",
+        s1_t: "Download the APK",
+        s1_d: "Tap «Download APK (2.9 MB)» above and wait for the file to finish downloading.",
+        s2_t: "Allow Browser Install",
+        s2_d: "Open the APK file. If Android asks for permission to install from your browser, toggle it on.",
+        s3_t: "Sync with Telegram",
+        s3_d: "Open Profile → Moon Club inside the app to link @moon_challengebot and back up your progress."
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.uz;
+      document.documentElement.lang = lang;
+      localStorage.setItem("mc_lang", lang);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("mc_theme", theme);
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-set-theme") === theme);
+      });
+    }
+
+    function selectShot(shot) {
+      const src = `/screenshots/${shot}.jpg`;
+      document.getElementById("galleryImg").src = src;
+      document.getElementById("lightboxImg").src = src;
+      document.querySelectorAll("[data-shot]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-shot") === shot);
+      });
+      if (shot === "sapphire" || shot === "aurora" || shot === "arctic") {
+        applyTheme(shot);
+      }
+    }
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+    });
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-set-theme")));
+    });
+    document.querySelectorAll("[data-shot]").forEach((btn) => {
+      btn.addEventListener("click", () => selectShot(btn.getAttribute("data-shot")));
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("galleryFrame").addEventListener("click", () => lightbox.classList.add("open"));
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+    applyLang(localStorage.getItem("mc_lang") || "uz");
+    applyTheme(localStorage.getItem("mc_theme") || "sapphire");
+  </script>
+</body>
+</html>
